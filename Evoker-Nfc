@@ -1,0 +1,139 @@
+<script>
+
+const SPOTIFY_URL =
+"https://open.spotify.com/album/20Bf2RVERC5Bc2eo3vyvJv";
+
+const screens = {
+    start: document.getElementById("start"),
+    clock: document.getElementById("clock"),
+    persona: document.getElementById("persona"),
+    darkhour: document.getElementById("darkhour")
+};
+
+const flash = document.getElementById("flash");
+
+function showScreen(screen) {
+
+    Object.values(screens).forEach(s => {
+        s.classList.remove("active");
+    });
+
+    screens[screen].classList.add("active");
+}
+
+function vibrate(pattern) {
+
+    if ("vibrate" in navigator) {
+        navigator.vibrate(pattern);
+    }
+
+}
+
+function screenFlash() {
+
+    flash.classList.remove("active");
+
+    void flash.offsetWidth;
+
+    flash.classList.add("active");
+}
+
+
+/*
+    EVOKER ACTIVATION
+*/
+
+function activateEvoker() {
+
+    // 0 Sekunden
+    showScreen("start");
+
+    vibrate(80);
+
+
+    // 1 Sekunde
+    setTimeout(() => {
+
+        showScreen("clock");
+
+        vibrate([50, 40, 50]);
+
+    }, 1000);
+
+
+    // 2,6 Sekunden
+    setTimeout(() => {
+
+        screenFlash();
+
+        showScreen("persona");
+
+        vibrate([
+            100,
+            50,
+            100,
+            50,
+            200
+        ]);
+
+    }, 2600);
+
+
+    // 4,3 Sekunden
+    setTimeout(() => {
+
+        showScreen("darkhour");
+
+    }, 4300);
+
+
+    // 5,5 Sekunden
+    setTimeout(() => {
+
+        openSpotify();
+
+    }, 5500);
+
+
+    // 9 Sekunden
+    setTimeout(() => {
+
+        showScreen("start");
+
+    }, 9000);
+
+}
+
+
+/*
+    SPOTIFY ÖFFNEN
+*/
+
+function openSpotify() {
+
+    /*
+       Normaler Spotify-Weblink.
+       Android/Spotify übernimmt das Öffnen
+       der App, wenn Spotify installiert ist.
+    */
+
+    window.location.href = SPOTIFY_URL;
+
+}
+
+
+/*
+    START NACH NFC / SEITENAUFRUF
+*/
+
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+
+        activateEvoker();
+
+    }, 400);
+
+});
+
+</script>
